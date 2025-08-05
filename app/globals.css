@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fix for chart rendering */
+.recharts-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.recharts-surface {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Fix for tooltip z-index */
+.recharts-tooltip-wrapper {
+  z-index: 10;
+}
+
+/* Fix for legend alignment */
+.recharts-legend-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100% !important;
+}
+
+/* Fix for chart text */
+.recharts-text {
+  fill: #9ca3af;
+}
+
+/* Hide Next.js development indicators */
+#__next-build-watcher,
+.__next-dev-overlay,
+.__next-dev-overlay-backdrop,
+[data-nextjs-dialog],
+[data-nextjs-dialog-overlay],
+.__next-dev-overlay-left,
+.__next-dev-overlay-right {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Hide any floating development buttons */
+div[style*="position: fixed"][style*="bottom"][style*="left"],
+div[style*="position: fixed"][style*="bottom"][style*="right"] {
+  display: none !important;
+}
+
+/* Hide specific Next.js dev elements */
+.__next,
+.__next-dev-overlay-backdrop,
+.__next-dev-overlay {
+  position: relative !important;
+}
+
+/* Hide browser extension popups that might interfere */
+[data-extension],
+[class*="extension"],
+[id*="extension"] {
+  display: none !important;
+}
+
+/* Hide any floating buttons in bottom corners */
+button[style*="position: fixed"][style*="bottom"],
+div[style*="position: fixed"][style*="bottom"][style*="z-index"] {
+  display: none !important;
+}
+
+/* Specific targeting for common dev tools */
+#react-refresh-overlay,
+#webpack-dev-server-client-overlay,
+#__next-error-overlay {
+  display: none !important;
+}
